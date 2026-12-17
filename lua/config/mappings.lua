@@ -19,8 +19,6 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagn
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
 -- is not what someone will guess without a bit more experience.
---
---
 
 -- TIP: Disable arrow keys in normal mode
 -- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
@@ -38,91 +36,35 @@ vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right win
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
--- See `:help telescope.builtin`
-local builtin = require("telescope.builtin")
-vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
-vim.keymap.set("n", "<leader>sk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
-vim.keymap.set("n", "<leader>sf", builtin.find_files, { desc = "[S]earch [F]iles" })
-vim.keymap.set("n", "<leader>ss", builtin.builtin, { desc = "[S]earch [S]elect Telescope" })
-vim.keymap.set("n", "<leader>sw", builtin.grep_string, { desc = "[S]earch current [W]ord" })
-vim.keymap.set("n", "<leader>sg", builtin.live_grep, { desc = "[S]earch by [G]rep" })
-vim.keymap.set("n", "<leader>sd", builtin.diagnostics, { desc = "[S]earch [D]iagnostics" })
-vim.keymap.set("n", "<leader>sr", builtin.resume, { desc = "[S]earch [R]esume" })
-vim.keymap.set("n", "<leader>s.", builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
-vim.keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "[ ] Find existing buffers" })
-
--- Slightly advanced example of overriding default behavior and theme
-vim.keymap.set("n", "<leader>/", function()
-	-- You can pass additional configuration to Telescope to change the theme, layout, etc.
-	builtin.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown({
-		winblend = 10,
-		previewer = false,
-	}))
-end, { desc = "[/] Fuzzily search in current buffer" })
-
--- It's also possible to pass additional configuration options.
---  See `:help telescope.builtin.live_grep()` for information about particular keys
-vim.keymap.set("n", "<leader>s/", function()
-	builtin.live_grep({
-		grep_open_files = true,
-		prompt_title = "Live Grep in Open Files",
-	})
-end, { desc = "[S]earch [/] in Open Files" })
-
--- Shortcut for searching your Neovim configuration files
-vim.keymap.set("n", "<leader>sn", function()
-	builtin.find_files({ cwd = vim.fn.stdpath("config") })
-end, { desc = "[S]earch [N]eovim files" })
-
-local map = function(keys, func, desc, mode)
-	mode = mode or "n"
-	vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
-end
-
 -- BREADTUBE STUFF
 
 -- buffers
--- map("n", "<S-l>", ":bnext<CR>")
--- map("n", "<S-h>", ":bprevious<CR>")
--- map("n", "<leader>q", ":BufferClose<CR>")
--- map("n", "<leader>Q", ":BufferClose!<CR>")
--- map("n", "<leader>U", "::bufdo bd<CR>") --close all
--- map('n', '<leader>vs', ':vsplit<CR>:bnext<CR>') --ver split + open next buffer
-
--- buffer position nav + reorder
--- map('n', '<AS-h>', '<Cmd>BufferMovePrevious<CR>')
--- map('n', '<AS-l>', '<Cmd>BufferMoveNext<CR>')
--- map('n', '<A-1>', '<Cmd>BufferGoto 1<CR>')
--- map('n', '<A-2>', '<Cmd>BufferGoto 2<CR>')
--- map('n', '<A-3>', '<Cmd>BufferGoto 3<CR>')
--- map('n', '<A-4>', '<Cmd>BufferGoto 4<CR>')
--- map('n', '<A-5>', '<Cmd>BufferGoto 5<CR>')
--- map('n', '<A-6>', '<Cmd>BufferGoto 6<CR>')
--- map('n', '<A-7>', '<Cmd>BufferGoto 7<CR>')
--- map('n', '<A-8>', '<Cmd>BufferGoto 8<CR>')
--- map('n', '<A-9>', '<Cmd>BufferGoto 9<CR>')
--- map('n', '<A-0>', '<Cmd>BufferLast<CR>')
--- map('n', '<A-p>', '<Cmd>BufferPin<CR>')
+map("n", "<S-l>", ":bnext<CR>")
+map("n", "<S-h>", ":bprevious<CR>")
+map("n", "<leader>q", ":BufferClose<CR>")
+map("n", "<leader>Q", ":BufferClose!<CR>")
+map("n", "<leader>U", "::bufdo bd<CR>") --close all
+map("n", "<leader>vs", ":vsplit<CR>:bnext<CR>") --ver split + open next buffer
 
 -- windows - ctrl nav, fn resize
--- map("n", "<C-h>", "<C-w>h")
--- map("n", "<C-j>", "<C-w>j")
--- map("n", "<C-k>", "<C-w>k")
--- map("n", "<C-l>", "<C-w>l")
--- map("n", "<F5>", ":resize +2<CR>")
--- map("n", "<F6>", ":resize -2<CR>")
--- map("n", "<F7>", ":vertical resize +2<CR>")
--- map("n", "<F8>", ":vertical resize -2<CR>")
+map("n", "<C-h>", "<C-w>h")
+map("n", "<C-j>", "<C-w>j")
+map("n", "<C-k>", "<C-w>k")
+map("n", "<C-l>", "<C-w>l")
+map("n", "<F5>", ":resize +2<CR>")
+map("n", "<F6>", ":resize -2<CR>")
+map("n", "<F7>", ":vertical resize +2<CR>")
+map("n", "<F8>", ":vertical resize -2<CR>")
 
 -- fzf and grep
--- map("n", "<leader>f", ":lua require('fzf-lua').files()<CR>") --search cwd
--- map("n", "<leader>Fh", ":lua require('fzf-lua').files({ cwd = '~/' })<CR>") --search home
--- map("n", "<leader>Fc", ":lua require('fzf-lua').files({ cwd = '~/.config' })<CR>") --search .config
--- map("n", "<leader>Fl", ":lua require('fzf-lua').files({ cwd = '~/.local/src' })<CR>") --search .local/src
--- map("n", "<leader>Ff", ":lua require('fzf-lua').files({ cwd = '..' })<CR>") --search above
--- map("n", "<leader>Fr", ":lua require('fzf-lua').resume()<CR>") --last search
--- map("n", "<leader>g", ":lua require('fzf-lua').grep()<CR>") --grep
--- map("n", "<leader>G", ":lua require('fzf-lua').grep_cword()<CR>") --grep word under cursor
+map("n", "<leader>f", ":lua require('fzf-lua').files()<CR>") --search cwd
+map("n", "<leader>Fh", ":lua require('fzf-lua').files({ cwd = '~/' })<CR>") --search home
+map("n", "<leader>Fc", ":lua require('fzf-lua').files({ cwd = '~/.config' })<CR>") --search .config
+map("n", "<leader>Fl", ":lua require('fzf-lua').files({ cwd = '~/.local/src' })<CR>") --search .local/src
+map("n", "<leader>Ff", ":lua require('fzf-lua').files({ cwd = '..' })<CR>") --search above
+map("n", "<leader>Fr", ":lua require('fzf-lua').resume()<CR>") --last search
+map("n", "<leader>g", ":lua require('fzf-lua').grep()<CR>") --grep
+map("n", "<leader>G", ":lua require('fzf-lua').grep_cword()<CR>") --grep word under cursor
 
 -- misc
 -- map("n", "<leader>s", ":%s//g<Left><Left>") --replace all
@@ -140,12 +82,6 @@ end
 -- map("v", "<leader>i", "=gv") --auto indent
 -- map("n", "<leader>W", ":set wrap!<CR>") --toggle wrap
 -- map("n", "<leader>l", ":Twilight<CR>") --surrounding dim
-
--- decisive csv
--- map("n", "<leader>csa", ":lua require('decisive').align_csv({})<cr>")
--- map("n", "<leader>csA", ":lua require('decisive').align_csv_clear({})<cr>")
--- map("n", "[c", ":lua require('decisive').align_csv_prev_col()<cr>")
--- map("n", "]c", ":lua require('decisive').align_csv_next_col()<cr>")
 
 -- map("n", "<leader>H", function() --toggle htop in term
 --     _G.htop:toggle()
