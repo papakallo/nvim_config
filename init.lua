@@ -64,7 +64,7 @@ require("lua.plugins.colorizer")
 require("lua.plugins.colorscheme")
 require("lua.plugins.comment")
 
-require("lua.plugins.fterm")
+-- require("lua.plugins.fterm")
 require("lua.plugins.fzf-lua")
 
 require("lua.plugins.gitsigns")
@@ -78,13 +78,14 @@ require("lua.plugins.render-markdown")
 require("lua.plugins.treesitter")
 require("lua.plugins.twilight")
 require("lua.plugins.which-key")
+require("lua.plugins.toggleterm")
 
 vim.defer_fn(function()
 	--defer non-essential configs,
 	--purely for experimental purposes:
 	--this only makes a difference of +-10ms on initial startup
 	require("lua.plugins.autopairs")
-	require("lua.plugins.fterm")
+	-- require("lua.plugins.fterm")
 	require("lua.plugins.fzf-lua")
 	require("lua.plugins.nvim-tree")
 	require("lua.plugins.treesitter")

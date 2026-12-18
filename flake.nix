@@ -13,7 +13,7 @@
                 name = "neovim";
                 runtimeInputs = [ pkgs.neovim pkgs.fzf];
                 text = ''
-                    nvim -u /home/papakallo/projects/nvim/init.lua "$@"
+                    nvim -u /home/papakallo/projects/nvim_config/init.lua "$@"
                 '';
             };
         in {
