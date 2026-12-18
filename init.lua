@@ -38,11 +38,13 @@ Plug("lewis6991/gitsigns.nvim") --git
 Plug("numToStr/Comment.nvim") --easier comments
 Plug("norcalli/nvim-colorizer.lua") --color highlight
 Plug("ibhagwan/fzf-lua") --fuzzy finder and grep
-Plug("numToStr/FTerm.nvim") --floating terminal
+-- Plug("numToStr/FTerm.nvim") --floating terminal
 Plug("ron-rs/ron.vim") --ron syntax highlighting
 Plug("MeanderingProgrammer/render-markdown.nvim") --render md inline
 Plug("emmanueltouzery/decisive.nvim") --view csv files
 Plug("folke/twilight.nvim") --surrounding dim
+
+Plug("akinsho/toggleterm.nvim") -- bottom terminal
 
 vim.call("plug#end")
 
